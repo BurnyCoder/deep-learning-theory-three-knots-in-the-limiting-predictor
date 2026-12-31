@@ -1,0 +1,21 @@
+# Lean and Lake build outputs
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.ilean.*
+*.trace
+
+# Python environments and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# TeX build products (the PDF reports and verification logs are tracked)
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/paper/*.log
+/audit/*.log
