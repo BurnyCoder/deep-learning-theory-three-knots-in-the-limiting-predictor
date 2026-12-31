@@ -1,0 +1,50 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Compiling the original source
+'ThreeKnots.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.measure_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.smooth_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.iterated_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling the audit supplement
+'KnotAudit.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.improve_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.improve_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.uniqueness_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.all_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.limit_requires_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.target_spline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.same_experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying project declarations and checking all theorem dependencies
+Excluded unsafe compiler item ThreeKnots.phi._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.neuron._cstage2
+Excluded unsafe compiler item ThreeKnots.beta._cstage1
+Excluded unsafe compiler item ThreeKnots.clip._cstage2
+Excluded unsafe compiler item ThreeKnots.weighted._cstage1
+Excluded unsafe compiler item ThreeKnots.Partition.Model.shift._cstage2
+Excluded unsafe compiler item ThreeKnots.left._cstage1
+Excluded unsafe compiler item ThreeKnots.relu._cstage1
+Excluded unsafe compiler item ThreeKnots.right._cstage1
+Excluded unsafe compiler item ThreeKnots.Approximation.exactPart._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.neuron._cstage1
+Excluded unsafe compiler item ThreeKnots.phi._cstage1
+Excluded unsafe compiler item ThreeKnots.clip._cstage1
+Excluded unsafe compiler item ThreeKnots.left._cstage2
+Excluded unsafe compiler item ThreeKnots.weighted._cstage2
+Excluded unsafe compiler item ThreeKnots.Partition.Model.shift._cstage1
+Excluded unsafe compiler item ThreeKnots.Approximation.project._cstage2
+Excluded unsafe compiler item ThreeKnots.beta._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.exactPart._cstage1
+Excluded unsafe compiler item ThreeKnots.relu._cstage2
+Excluded unsafe compiler item ThreeKnots.right._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.project._cstage1
+ThreeKnots kernel replay passed for 361 declarations, including 234 theorem constants
+Axioms reached by all theorem constants in ThreeKnots #[propext, Quot.sound, Classical.choice]
+Excluded unsafe compiler item KnotAudit.move._cstage1
+Excluded unsafe compiler item KnotAudit.move._cstage2
+KnotAudit kernel replay passed for 35 declarations, including 30 theorem constants
+Axioms reached by all theorem constants in KnotAudit #[propext, Quot.sound, Classical.choice]
+Both modules verified from their dependencies.
+Lean verification finished successfully.

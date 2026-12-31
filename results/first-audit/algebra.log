@@ -1,0 +1,20 @@
+SymPy 1.14.0
+Recovered dual vector [-13/8, 205/72, -88/65, 63/65]
+L (-oo, -4) t**2 + 1 contacts []
+R (-oo, -4) (5*t + 12)*(817*t + 744)/13689 contacts []
+L (-4, -12/5) -(5*t + 12)*(21*t + 220)/64 contacts [-12/5]
+R (-4, -12/5) -(4436929*t**2 + 25502520*t + 29726928)/876096 contacts []
+L (-12/5, 3/4) -2*(4*t - 3)*(5*t + 12)/81 contacts [-12/5, 3/4]
+R (-12/5, 3/4) (12*t - 5)**2/169 contacts [5/12]
+L (3/4, 2) 2*(4*t - 3)*(42037*t + 46716)/342225 contacts [3/4]
+R (3/4, 2) (256*t**2 + 15876*t - 11651)/4225 contacts []
+L (2, oo) (5*t + 12)*(817*t + 744)/13689 contacts []
+R (2, oo) t**2 + 1 contacts []
+Exact contacts {'L': {3/4, -12/5}, 'R': {5/12}}
+First three rows, signed normalized basis Matrix([[-8/13, 19/5, 0], [0, 63/25, 0], [0, 0, 4/13]])
+Determinant -2016/4225
+Labels [2591/2600, 1717/1800, 236/4875, 2564/4875]
+Risk identity correct
+Pieces [33/65 - 9*x/65, 1/5 - 4*x/15, 8*x/195 + 14/195, 4*x/13 - 5/39] slopes [-9/65, -4/15, 8/195, 4/13]
+Both endpoint derivative lists through order four verified.
+All exact checks passed.

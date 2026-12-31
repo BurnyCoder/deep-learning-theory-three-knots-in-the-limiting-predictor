@@ -1,0 +1,16 @@
+sample predictions 69/65 21/25 4/39 19/39
+scaled residuals -13/8 205/72 -88/65 63/65
+0000 squared maximum 0
+0001 squared maximum 3969/4225
+0011 squared maximum 1
+0111 squared maximum 212521/232713
+1000 squared maximum 1
+1100 squared maximum 1
+1110 squared maximum 1
+1111 squared maximum 212521/232713
+signed unit contacts
+-1 -5/13 -12/13 threshold -12/5 slope jump -5/39
+1 12/13 -5/13 threshold 5/12 slope jump 4/13
+1 -4/5 3/5 threshold 3/4 slope jump 4/15
+determinant with columns sorted by increasing threshold 2016/4225
+All eight sectors and the rank check passed.

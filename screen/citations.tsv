@@ -1,0 +1,21 @@
+cited work	OpenAlex ID	year	citing work	DOI link
+W3209632558	https://openalex.org/W4281757786	2022	Gradient Flow Dynamics of Shallow ReLU Networks for Square Loss and Orthogonal Inputs	https://doi.org/10.52202/068431-1462
+W3209632558	https://openalex.org/W4391156877	2024	Early alignment in two-layer networks training is a two-edged sword	https://doi.org/10.48550/arxiv.2401.10791
+W3209632558	https://openalex.org/W4415683892	2026	Physics-informed Fourier basis neural network for fluid mechanics	https://doi.org/10.1007/s00366-026-02432-z
+W3209632558	https://openalex.org/W7167633404	2026	Implicit Bias of SGD in Multivariate ReLU Networks: Effective Width Collapse	https://doi.org/10.48550/arxiv.2607.03613
+W3209632558	https://openalex.org/W4415248436	2025	Information-theoretic reduction of deep neural networks to linear models in the overparametrized proportional regime	https://doi.org/10.48550/arxiv.2505.03577
+W3209632558	https://openalex.org/W7138929775	2026	A Dual Certificate Approach to Sparsity in Infinite-Width Shallow Neural Networks	https://doi.org/10.48550/arxiv.2603.17785
+W3209632558	https://openalex.org/W4385436641	2024	Noisy Interpolation Learning with Shallow Univariate ReLU Networks	https://doi.org/10.48550/arxiv.2307.15396
+W3209632558	https://openalex.org/W4407091253	2025	Neural Collapse Beyond the Unconstrained Features Model: Landscape, Dynamics, and Generalization in the Mean-Field Regime	https://doi.org/10.48550/arxiv.2501.19104
+W3209632558	https://openalex.org/W4403929276	2025	Implicit Bias of Mirror Flow for Shallow Neural Networks in Univariate Regression	https://doi.org/10.48550/arxiv.2410.03988
+W3209632558	https://openalex.org/W4410642679	2025	Tractable fish growth models considering individual differences with an application to the fish Plecoglossus altivelis	https://doi.org/10.1016/j.apm.2025.116217
+W3209632558	https://openalex.org/W4416246684	2025	Particle system approximation of Nash equilibria in large games	https://doi.org/10.48550/arxiv.2510.19211
+W3209632558	https://openalex.org/W4391621801	2024	Towards Understanding the Word Sensitivity of Attention Layers: A Study via Random Features	https://doi.org/10.48550/arxiv.2402.02969
+W3209632558	https://openalex.org/W4283448907	2022	Stochastic Langevin Differential Inclusions with Applications to Machine Learning	https://doi.org/10.48550/arxiv.2206.11533
+W3209632558	https://openalex.org/W4306309307	2023	Mean-field analysis for heavy ball methods: Dropout-stability, connectivity, and global convergence	https://doi.org/10.48550/arxiv.2210.06819
+W3209632558	https://openalex.org/W4282943231	2023	Intrinsic dimensionality and generalization properties of the $\mathcal{R}$-norm inductive bias	https://doi.org/10.48550/arxiv.2206.05317
+W3209632558	https://openalex.org/W4310902995	2022	Sharp asymptotics on the compression of two-layer neural networks	https://doi.org/10.1109/itw54588.2022.9965870
+W3209632558	https://openalex.org/W7213888538	2026	Trustworthy machine learning in high dimensions	https://doi.org/10.15479/at-ista-22857
+W7167633404	https://openalex.org/W7220713891	2026	Mind the Drift: Diagonal Linear Networks Under Large Learning Rates	https://doi.org/10.48550/arxiv.2610.06120
+W7167633404	https://openalex.org/W7221805553	2026	From Parallel to Sequential: Small-Batch Noise Restores Simplicity Bias of Muon	https://doi.org/10.48550/arxiv.2610.16868
+W7167633404	https://openalex.org/W7250205027	2026	One-Step Feature Learning in Two-Layer Networks: Polynomial Features	https://doi.org/10.48550/arxiv.2612.15423

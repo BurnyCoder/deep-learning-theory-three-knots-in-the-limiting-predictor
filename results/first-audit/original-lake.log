@@ -1,0 +1,10 @@
+ℹ [2417/2418] Built ThreeKnots
+info: ././././ThreeKnots.lean:2194:0: 'ThreeKnots.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2195:0: 'ThreeKnots.measure_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2196:0: 'ThreeKnots.gibbs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2197:0: 'ThreeKnots.gibbs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2198:0: 'ThreeKnots.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2199:0: 'ThreeKnots.three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2200:0: 'ThreeKnots.smooth_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2201:0: 'ThreeKnots.iterated_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

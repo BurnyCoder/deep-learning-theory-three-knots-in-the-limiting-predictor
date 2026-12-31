@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,graphicx,microtype,fancyhdr}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=23pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142C44}
+\definecolor{sea}{HTML}{215796}
+\definecolor{slate}{HTML}{415D6C}
+\definecolor{rust}{HTML}{A3491F}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Three knots in the limit, two in approximation},pdfauthor={ChatGPT}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\smallface}{\sffamily\fontsize{9}{11}\selectfont\color{slate}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\smallface\bfseries\color{sea} PROOF AUDIT\hspace{9pt}\textcolor{rulegray}{/}\hspace{9pt}\color{slate} Mean-field ReLU regression}
+\fancyhead[R]{\smallface 27 December 2026}
+\fancyfoot[L]{\smallface\textcolor{sea}{\bfseries Three knots}\quad\textcolor{rulegray}{/}\quad Mathematical review and Lean 4 supplement}
+\fancyfoot[R]{\smallface\bfseries \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\newcommand{\chapterhead}[2]{\pdfbookmark[1]{#2}{pgkey\thepage}{\color{sea}\sffamily\bfseries\small #1\par}\vspace{-2pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak\vspace{-2pt}}
+\newcommand{\remark}[1]{{\smallface #1\par}}
+\newcommand{\tagline}[1]{\par\vfill{\smallface\textcolor{sea}{\bfseries Lean}\hspace{7pt}\texttt{#1}\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\relu}[1]{[#1]_+}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\opt}{f_\star}
+\newcommand{\cost}{c}
+\newcommand{\call}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\skm}[2]{\href{https://jmlr.org/papers/volume23/21-1365/21-1365.pdf\#page=#1}{#2}}
+\newcommand{\ljm}[2]{\href{https://arxiv.org/pdf/2607.03613\#page=#1}{#2}}
+\newcommand{\anchor}[1]{\par\vfill{\smallface #1\par}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Verdict}{Verdict}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Three knots in the limit,\\two in approximation\par}
+{\smallface Audit of \emph{Three slope changes in one closed training gap} \quad / \quad 27 December 2026\par}
+\call{Verdict.} The four-example construction is sound for the explicit capped model. It gives a limiting predictor with three slope changes on a closed training interval. The published theorem raises a separate question, which has a different answer. Given its admissible splines and the inner prediction limit, two knots per interval suffice for approximation.
+
+\topic{What the authors asked}
+In \skm{41}{\S9, p.~41}, Shevchenko, Kungurtsev and Mondelli ask “whether our theoretical bound of three knots is tight”. They discuss the predictor itself. \skm{14}{Definition 4.2} counts changes of tangent on \emph{closed} intervals. The case of three requires two endpoint knots and one interior knot. \skm{15}{Theorem 2} lets the approximating function vary with the cutoff, inverse temperature and regularization.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}p{.37\linewidth}@{\extracolsep{\fill}}p{.58\linewidth}@{}}
+\toprule
+\textbf{Object being counted} & \textbf{Finding}\\
+\midrule
+The exact limiting function & Three occur. A bound of two is false in the model checked here.\\
+The moving approximants & Two suffice. This follows by translation on any fixed finite grid.\\
+Finite networks trained by SGD & The audited proof starts at global free-energy minimization. It contains no training dynamics.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\includegraphics[width=\linewidth]{translation.pdf}
+\remark{The middle training interval is $[-12/5,3/4]$. The dots show knot locations. The shift is exaggerated for readability and can be arbitrarily small.}
+\topic{Recommendation}
+Describe the result as an explicit attainment example for the limiting predictor under a consistent truncation. Avoid claiming that three is necessary in Theorem 2's approximation statement. The construction appears to be a candidate for a new example. Priority remains unverified.
+\anchor{This is a fresh check by ChatGPT of its earlier work. It includes a separate algebraic derivation and a kernel replay. It is not external peer review.}
+
+\newpage
+\chapterhead{01\quad The quantifiers}{Why two knots suffice for approximation}
+Fix a finite collection of closed intervals $\mathcal I$ and a continuous piecewise-affine function $f$ on $\R$. Write $K(f)$ for its set of genuine slope changes. Suppose each $[a,b]\in\mathcal I$ contains at most three knots, and any triple uses both endpoints. These are precisely the counting restrictions at issue.
+
+\topic{A single translation works for every interval}
+For each $[a,b]$ the hypothesis implies
+\[
+  \#\big(K(f)\cap[a,b)\big)\le 2 .
+\]
+Indeed, three strictly ordered knots in $[a,b)$ would be a triple without the right endpoint. Since $f$ is affine on some left neighborhood of $a$, there is $c_a>0$ with no knots in $(a-c_a,a)$. Pick $d>0$ smaller than all these finitely many $c_a$. Define $g_d(x)=f(x-d)$. Then
+\[
+\begin{aligned}
+ \#\big(K(g_d)\cap[a,b]\big)
+ &=\#\big(K(f)\cap[a-d,b-d]\big)\\
+ &\le \#\big(K(f)\cap[a,b)\big)\le2 .
+\end{aligned}
+\]
+The left gap excludes incoming knots. Translation preserves continuity and the affine pieces. For any $\epsilon>0$, take $d<1$ small enough to have $|g_d(x)-f(x)|<\epsilon$ throughout the grid, using uniform continuity on the finitely many compact intervals $[a-1,b]$. A uniform bound on the original slopes and intercepts also survives, since $ux+v$ becomes $ux+(v-ud)$.
+
+\call{Check on the example.} The largest absolute slope is $4/13$, so $\sup_{x\in\R}|g_d(x)-\opt(x)|\le 4d/13$ when $f=\opt$. For this particular example one can even move the left endpoint knot slightly left and the right endpoint knot slightly right, keeping the middle knot fixed. The two outer hinges change by at most $5d/39$ and $4d/15$, respectively, including their coefficients. Each of three neighboring intervals then contains one knot. This last observation is specific to the example and is outside the formal proof.
+
+\topic{Preserving the order of limits}
+Let $\alpha=(m,\beta,\lambda)$ be the outer index, and let $h_{\alpha}$ denote the prediction after the inner smoothing limit. If the original splines $f_\alpha$ approximate $h_\alpha$ pointwise, choose a translation separately for each $\alpha$, with tolerance $\epsilon_\alpha=(1+\beta\lambda^{7/4})^{-1}$. On every interval,
+\[
+ |g_\alpha(x)-h_\alpha(x)|\le \epsilon_\alpha + |f_\alpha(x)-h_\alpha(x)|\longrightarrow 0 .
+\]
+Each $g_\alpha$ is fixed while smoothing is removed. If $h_{\alpha,\tau}(x)\to h_\alpha(x)$, continuity of absolute value gives the required inner limit of the error. This hypothesis matters. An inner limit of absolute errors alone need not imply convergence of the predictions. The audited example proves prediction convergence directly. For the source's intended regularization, see also \skm{49}{Lemma A.4} and the bounded features at fixed cutoff.
+
+\topic{What this settles}
+The general implication is conditional on the original approximation premise and the inner prediction limit. It needs no assertion about the location of knots at positive temperature. The explicit example satisfies both premises on all five cells cut out by $-L,-4,-12/5,3/4,2,L$ for $L>4$. Two is a sufficient bound here. Minimality of two for all admissible learning problems is a separate issue.
+\tagline{improve\_grid \quad improve\_family \quad inner\_distance \quad same\_experiment}
+
+\newpage
+\chapterhead{02\quad Independent calculation}{How the example survives the checks}
+The audit reconstructed the dual coefficients from the desired contacts. This calculation used exact rational arithmetic and symbolic roots independently of the Lean proof. Write $a=-12/5$, $b=3/4$, $u=5/12$, $X=(-4,a,b,2)$ and $S(t)=\sqrt{1+t^2}$. The proposed limit is
+\[
+  \opt(x)=\frac13\left(-\frac{\relu{-5x-12}}{13}
+  +\frac{\relu{3-4x}}{5}+\frac{\relu{12x-5}}{13}\right).
+\]
+\topic{Reconstructing the certificate}
+Set $Dg=\sum_i q_i g(x_i)$, $L(t)=D(x\mapsto[t-x]_+)$ and $R(t)=D(x\mapsto[x-t]_+)$. Solve the linear equations $L(a)=-S(a)$, $L(b)=S(b)$, $R(u)=S(u)$ and $R'(u)=S'(u)$. The unique solution is
+\[
+ q=(-13/8,\;205/72,\;-88/65,\;63/65).
+\]
+There are five threshold regions for each orientation. The separate script finds every real root of $S^2-L^2$ and $S^2-R^2$ on the relevant region and tests the sign between successive roots. All ten polynomials are nonnegative on their respective regions. All contacts come from
+\[
+ S^2-L^2=\frac{2(3-4t)(5t+12)}{81},\qquad S^2-R^2=\frac{(12t-5)^2}{169}
+ \quad(a\le t\le b).
+\]
+For a neuron $\phi_p(x)=A[wx+B]_+$ with $c(p)=(A^2+w^2+B^2)/2$, this yields $D\phi_p\le |A|\sqrt{w^2+B^2}\le c(p)$. Constant neurons are covered by $|\sum q_i|=98/117<1$.
+
+\topic{Does optimality determine the function off the data?}
+Yes. At equality the three signed, normalized hinges in $\opt$ span all possible outputs. Evaluating them at the first three inputs gives the matrix
+\[
+  \begin{pmatrix}
+  -8/13 &19/5&0\\ 0&63/25&0\\ 0&0&4/13
+  \end{pmatrix},\qquad \det=-2016/4225\ne0 .
+\]
+Each hinge has cost one and dual value one. Their equal mixture has the same cost and dual value. For labels $y_i=\opt(x_i)+4\lambda q_i$, cost $m$ and objective $\mathcal J=\sum_i(f(x_i)-y_i)^2/8+\lambda m$, the exact difference is
+\[
+  \mathcal J(f,m)-\mathcal J(\opt,1)=
+  \tfrac18\sum_i(f(x_i)-\opt(x_i))^2+\lambda(m-Df) .
+\]
+Both terms must vanish at an optimum. The matrix then fixes the full function. The slopes are $-9/65,-4/15,8/195,4/13$. All three jumps are nonzero. The script also checked the printed labels for $\lambda=1/100$ and the reconstruction formula on each affine piece.
+
+\call{A reproducible instance.} At $\lambda=1/100$ the four labels, in input order, are $2591/2600$, $1717/1800$, $236/4875$ and $2564/4875$. The prediction values are $69/65$, $21/25$, $4/39$ and $19/39$. They differ from the labels because the training objective includes weight decay. This distinction matters when comparing with exact interpolation results.
+\tagline{certificate \quad stability \quad risk\_gap \quad measure\_optimum \quad exact\_labels}
+
+\newpage
+\chapterhead{03\quad Model correspondence}{From optimality to the Gibbs limit}
+\topic{The positive-temperature argument}
+The objective agrees with \skm{8}{equation (3.5)} for four equiprobable observations, with the bias penalized and no free affine term. The original code adds $T\int \rho\log\rho$ to $\mathcal J$. It requires integrable entropy density. For finite second moment this excludes no finite optimum. Indeed $-r\log r\le rc+e^{-c}$ controls the negative part of $r\log r$. An infinite positive part would give infinite free energy at $T>0$. The last comparison with extended-real energies is an informal bridge.
+
+For a bounded feature $K_p(x)$, differentiating the four-variable partition integral gives $4v_i=f_\rho(x_i)-y_i$. The factor four and sign match the first variation. Gaussian domination justifies differentiation and passage to the fixed-temperature smoothing limit. A normalized Gibbs density minimizes the free energy by the supporting inequality for $r\log r$.
+
+\call{New check.} The original main theorem selects minimizers existentially. The supplement uses strictness of the entropy inequality. The nonnegative remainder has zero integral for any other minimizer and is positive wherever the two densities differ. Thus the densities agree almost everywhere. All minimizer choices give the same predictions at every input.
+
+\topic{Why the limit argument is valid}
+A ball near zero gives a uniform bound on the mean cost for small $T$ at fixed $\lambda>0$. A cap estimate then makes the mean error relative to projected ReLU neurons vanish. The recovery inequality has the form $|\phi_p(x)-P_x(\phi_p)|\le \epsilon c(p)+C_{x,\epsilon}(c(p)-D\phi_p)$. Compactness on the unit sphere gives the constant. This inequality passes to pointwise cluster limits together with the cost.
+
+The Gibbs comparison on a ball about any parameter, averaged over the three witnesses, forces every cluster pair $(g,m)$ to satisfy
+\[
+ 0\ge \tfrac14\sum_i(g(x_i)-\opt(x_i))^2+\lambda(m-Dg)\ge0 .
+\]
+Recovery fixes $g=\opt$. No step requires second moments to converge under weak convergence of probability measures.
+
+\topic{Scope of the truncation}
+On \skm{9}{p.~9}, a cap tending to $2M^2$ cannot satisfy the global lower bound $[z]_+-1/\tau$ in (3.8). Exact agreement with ReLU around zero is also incompatible with global $C^4$ smoothness after smoothing is removed. The formalized replacement proves $|\sigma(z)-[z]_+|\le 1/\tau+2z^2/M^2$. The audit separately verified the polynomial joins through derivative four. For the smooth tail, $M^2|\sigma''|\le195/256+\tau M^2e^{-\tau M^2}<1$ when $\tau M^2\ge4$. The derivative calculations are outside Lean.
+
+The transition polynomial has derivative decreasing from one to zero. At fixed $M$, softplus and its first two derivatives converge uniformly on compact subsets of $(M^2,\infty)$ to those of the identity. Composition with the smooth tail therefore gives the second derivative convergence in \ljm{28}{Liang et al., Appendix A.1}. This checks the activation convention only.
+\tagline{Gibbs.minimizes \quad gibbs\_limit \quad uniqueness\_ae \quad all\_choices}
+
+\newpage
+\chapterhead{04\quad Evidence}{Verification and novelty}
+\topic{Reproducibility}
+The saved Lean file matched the source in the downloaded archive byte for byte. The original source compiled with Lean 4.19.0, mathlib v4.19.0, trust level zero and warnings as errors. Lake also built the original target using locally staged pinned dependencies. A separate program replayed the declarations in a fresh Lean environment containing the dependency imports. The replay uses the same Lean kernel. It omits generated compiler helpers and checks the axioms of every theorem constant, including auxiliaries.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Source & Lines & Declarations replayed & Theorem constants\\
+\midrule
+\texttt{ThreeKnots.lean} & 2,201 & 361 & 234\\
+\texttt{KnotAudit.lean} & 331 & 35 & 30\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} were reached. No proof placeholders or extra axioms were found. See the \href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Lean validation guide} on checking the meaning of a theorem separately.
+
+\call{Exact scope.} The main existence theorem fixes $\lambda>0$, takes $\beta=n+1$, $M=e^{\beta^2}$ and $\tau=k+1$, then sends $k$ to infinity before $n$. The labels depend on the chosen $\lambda$. The source's \skm{13}{A1} applies eventually for sufficiently small fixed $\lambda$. No numerical value of its unspecified upper cutoff for $\lambda$ was assumed. The formalized example does not require the vanishing-$\lambda$ regime or all real-valued parameter paths.
+
+\topic{Closest prior work}
+\textbf{Liang, Jacobs and Montúfar (2026).} \ljm{65}{Appendix H, Corollary 20} of \emph{Implicit Bias of SGD in Multivariate ReLU Networks} recovers the endpoint restriction for the univariate limit. It does not show the three contacts can occur together. \ljm{28}{Appendix A.1} gives a consistent smoothed-cap formulation that requires smoothness of the limiting activation on $(0,\infty)$. This supports the interpretation on page 4.
+
+\textbf{Earlier constructions and methods.} \href{https://arxiv.org/abs/2411.07729}{Kim, Mishkin and Pilanci (2025)}, Proposition E.4, design data through a dual problem to produce nonunique interpolators. \href{https://arxiv.org/abs/2603.17785}{Del Grande, Brune and Carioni (2026)}, \S3, study certificate-based sparsity and uniqueness. \href{https://arxiv.org/abs/2303.01353}{Boursier and Flammarion (2023)} and \href{https://arxiv.org/abs/2307.15396}{Joshi, Vardi and Srebro} allow an unpenalized affine skip in their relevant interpolation results. Their knot restrictions do not directly apply here.
+
+\call{Priority.} The web and arXiv searches and a screen of \href{https://openalex.org/W3209632558}{OpenAlex} citations found no previous proof of this specific example or equivalent resolution. Seventeen citing records were returned, twelve with arXiv texts screened. This coverage is incomplete. The candidate contribution is the explicit configuration and its Gibbs-limit verification. The dual method and the upper bound have prior art.
+\anchor{The archive includes the unchanged original proof, the supplement, kernel replay program, exact symbolic checks, a list of papers screened and logs. No public release was made as part of this audit.}
+\end{document}

@@ -1,0 +1,44 @@
+ThreeKnotsProject
+Local verification, 27 December 2026
+
+Lean 4.19.0 with mathlib v4.19.0
+mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The checks used locally staged copies of the dependencies at the pinned
+versions. Lake was given local package path overrides. The distributed
+manifest contains normal upstream URLs. Downloading these dependencies
+from a clean online checkout was not tested.
+
+Source file SHA-256
+ecbad16fdddc3c7e872370cbd2f786948aee6cb88a4e3b4dc6eb8f97a7cb28cc  ThreeKnots.lean
+
+Direct Lean check with the local mathlib search path, exit status 0
+lean -t 0 -DwarningAsError=true -o ../../tools/ThreeKnots.olean ThreeKnots.lean
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ThreeKnots.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.measure_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.smooth_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.iterated_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m27.515s
+user	1m4.702s
+sys	0m2.829s
+
+Lake build with local paths, exit status 0
+lake --packages="$WORKDIR/tools/overrides.json" --wfail build ThreeKnots
+
+ℹ [2417/2418] Built ThreeKnots
+info: ././././ThreeKnots.lean:2194:0: 'ThreeKnots.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2195:0: 'ThreeKnots.measure_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2196:0: 'ThreeKnots.gibbs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2197:0: 'ThreeKnots.gibbs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2198:0: 'ThreeKnots.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2199:0: 'ThreeKnots.three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2200:0: 'ThreeKnots.smooth_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ThreeKnots.lean:2201:0: 'ThreeKnots.iterated_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

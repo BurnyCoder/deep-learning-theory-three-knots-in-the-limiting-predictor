@@ -1,0 +1,36 @@
+Excluded unsafe compiler item ThreeKnots.phi._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.neuron._cstage2
+Excluded unsafe compiler item ThreeKnots.beta._cstage1
+Excluded unsafe compiler item ThreeKnots.clip._cstage2
+Excluded unsafe compiler item ThreeKnots.weighted._cstage1
+Excluded unsafe compiler item ThreeKnots.Partition.Model.shift._cstage2
+Excluded unsafe compiler item ThreeKnots.left._cstage1
+Excluded unsafe compiler item ThreeKnots.relu._cstage1
+Excluded unsafe compiler item ThreeKnots.right._cstage1
+Excluded unsafe compiler item ThreeKnots.Approximation.exactPart._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.neuron._cstage1
+Excluded unsafe compiler item ThreeKnots.phi._cstage1
+Excluded unsafe compiler item ThreeKnots.clip._cstage1
+Excluded unsafe compiler item ThreeKnots.left._cstage2
+Excluded unsafe compiler item ThreeKnots.weighted._cstage2
+Excluded unsafe compiler item ThreeKnots.Partition.Model.shift._cstage1
+Excluded unsafe compiler item ThreeKnots.Approximation.project._cstage2
+Excluded unsafe compiler item ThreeKnots.beta._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.exactPart._cstage1
+Excluded unsafe compiler item ThreeKnots.relu._cstage2
+Excluded unsafe compiler item ThreeKnots.right._cstage2
+Excluded unsafe compiler item ThreeKnots.Approximation.project._cstage1
+ThreeKnots kernel replay passed for 361 declarations, including 234 theorem constants
+Axioms reached by all theorem constants in ThreeKnots #[propext, Quot.sound, Classical.choice]
+Excluded unsafe compiler item KnotAudit.move._cstage1
+Excluded unsafe compiler item KnotAudit.move._cstage2
+KnotAudit kernel replay passed for 35 declarations, including 30 theorem constants
+Axioms reached by all theorem constants in KnotAudit #[propext, Quot.sound, Classical.choice]
+Excluded unsafe compiler item LimitCheck.size._cstage1
+Excluded unsafe compiler item LimitCheck.high._cstage1
+Excluded unsafe compiler item LimitCheck.size._closed_1._cstage2
+Excluded unsafe compiler item LimitCheck.size._cstage2
+Excluded unsafe compiler item LimitCheck.high._cstage2
+LimitCheck kernel replay passed for 42 declarations, including 30 theorem constants
+Axioms reached by all theorem constants in LimitCheck #[propext, Quot.sound, Classical.choice]
+All three modules verified from their dependencies.

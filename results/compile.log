@@ -1,0 +1,30 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Compiling ThreeKnots
+'ThreeKnots.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.measure_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.gibbs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.smooth_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeKnots.iterated_three_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling KnotAudit
+'KnotAudit.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.improve_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.improve_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.uniqueness_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.all_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.limit_requires_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.target_spline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotAudit.same_experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LimitCheck
+'LimitCheck.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitCheck.explicit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitCheck.derivative_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitCheck.real_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitCheck.two_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitCheck.two_for_the_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeKnots passed with 234 theorem constants
+KnotAudit passed with 30 theorem constants
+LimitCheck passed with 30 theorem constants
+Verification completed successfully.
